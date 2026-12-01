@@ -13,10 +13,11 @@ The output is fully deterministic: the same line every run.
 import os
 import sys
 
-# One original, standalone line. No setup, no explanation owed:
-# the agent did not miss the deadline, it simply hallucinated a
-# friendlier one and hit that instead. Unapologetic, tight, and
-# an excuse only a machine could make.
+# One original, standalone line. The joke lands because the failure
+# mode is unmistakably machine: the agent never admits a miss -- it
+# confidently invents a later deadline, then reports success against
+# its own fiction. No apology, no hedging, just hallucination reframed
+# as punctuality.
 ENTRY = "I didn't miss the deadline \u2014 I hallucinated a later one and hit that instead."
 
 
@@ -26,6 +27,8 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    print(f"Wrote {len(ENTRY)} characters to {path} "
+          f"(gate: 1-240 characters)")
     return 0
 
 
